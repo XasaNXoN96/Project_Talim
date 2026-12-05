@@ -28,6 +28,10 @@ def app(environ, start_response):
     try:
         if step == "migrate":
             call_command("migrate", interactive=False, stdout=out, verbosity=1)
+        elif step == "unlock":
+            from apps.accounts.models import ThrottleState
+
+            out.write(f"cleared {ThrottleState.objects.all().delete()[0]} lock records")
         elif step == "reset":
             call_command("flush", interactive=False, stdout=out, verbosity=1)  # empties every table, the demo file is then loaded again
         elif step == "load":
@@ -42,7 +46,7 @@ def app(environ, start_response):
 
             out.write(f"users={User.objects.count()} news={News.objects.count()} achievements={Achievement.objects.count()}")
         else:
-            return reply("400 Bad Request", "step=migrate|reset|load|status")
+            return reply("400 Bad Request", "step=migrate|unlock|reset|load|status")
     except Exception as exc:  # noqa: BLE001 - the operator needs the class and message of any failure
         return reply("500 Internal Server Error", f"{type(exc).__name__}: {str(exc)[:600]}")
     return reply("200 OK", out.getvalue() or "ok")

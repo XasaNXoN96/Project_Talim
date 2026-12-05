@@ -42,3 +42,7 @@ if _SHIPPED.is_dir() and not PRIVATE_MEDIA_ROOT.exists():
     shutil.copytree(_SHIPPED, PRIVATE_MEDIA_ROOT)
 EMAIL_FILE_PATH = Path("/tmp/dev_mail")
 STATIC_URL = "/static/"  # served by Vercel's CDN from public/static
+
+# Demo only: reviewers may mistype a password a few times; a short, generous limit instead of 5 attempts / 15 minutes.
+THROTTLE_POLICIES = {**THROTTLE_POLICIES, "login:identifier": {"max": 30, "window": 600, "lock": 60}, "login:user": {"max": 30, "window": 600, "lock": 60},  # noqa: F405
+                     "login:ip": {"max": 200, "window": 600, "lock": 60}}  # noqa: F405
