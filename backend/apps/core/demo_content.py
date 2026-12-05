@@ -7,6 +7,7 @@ import datetime
 import hashlib
 from pathlib import Path
 
+from django.apps import apps
 from django.contrib.auth import get_user_model
 from django.core.files.base import ContentFile
 from django.utils import timezone
@@ -413,7 +414,7 @@ def _workhours():
     """Fictitious arrival/departure records for the last two weeks (some late, some early, a few outside the zone), selfies for today's presses."""
     import random
 
-    from apps.workhours import services as wh
+    from apps.workhours import services as wh  # only when ENABLE_WORKHOURS is on
     from apps.workhours.models import Shift, WorkSchedule
 
     if Shift.objects.exists():
@@ -478,8 +479,9 @@ def seed_rich(admin, users, schools, directors, stdout=None):
         "notifications": _notifications(users, directors),
         "appeals": _appeals(users),
         "home blocks": _site_blocks(),
-        "work records": _workhours(),
     }
+    if apps.is_installed("apps.workhours"):
+        counts["work records"] = _workhours()
     if stdout is not None:
         stdout.write("Rich content added: " + ", ".join(f"{k}: {v}" for k, v in counts.items()))
     return counts

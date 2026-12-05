@@ -56,9 +56,12 @@ class World:
                                             personal_phone="+998 90 555 66 77", birth_date=datetime.date(1990, 5, 17), hired_at=datetime.date(2020, 1, 1))
         Employee.objects.create(last_name="Botirov", first_name="Sher", department=self.other, user=self.users["stranger"], status="active")
         Employee.objects.create(last_name="Head", first_name="H", department=self.root, user=self.users["head"], status="active")
-        from apps.workhours.models import Shift
+        from django.apps import apps as django_apps
 
-        self.shift = Shift.objects.create(employee=self.card, check_in=timezone.now())
+        if django_apps.is_installed("apps.workhours"):
+            from apps.workhours.models import Shift
+
+            self.shift = Shift.objects.create(employee=self.card, check_in=timezone.now())
         from apps.organization.models import EmployeeChangeRequest
 
         self.change_request = EmployeeChangeRequest.objects.create(
@@ -146,7 +149,7 @@ class World:
             "users:detail": {"pk": self.users["emp"].pk}, "users:edit": {"pk": self.users["emp"].pk}, "users:role_add": {"pk": self.users["emp"].pk},
             "users:role_remove": {"pk": self.users["emp"].pk, "assignment_id": self.assignment.pk}, "users:action": {"pk": self.users["emp"].pk, "action": "unlock"},
             "employees:detail": {"pk": self.card.pk}, "employees:photo": {"pk": self.card.pk}, "employees:edit": {"pk": self.card.pk}, "employees:archive": {"pk": self.card.pk}, "employees:restore": {"pk": self.card.pk},
-            "employees:department_edit": {"pk": self.child.pk}, "employees:position_edit": {"pk": self.position.pk}, "gallery:file": {"pk": self.media_item.pk, "variant": "thumb"}, "gallery:edit": {"pk": self.media_item.pk}, "gallery:delete": {"pk": self.media_item.pk}, "gallery_public:file": {"pk": self.media_item.pk, "variant": "thumb"}, "reports:school": {"pk": self.institution.pk}, "chat:thread": {"pk": self.conversation.pk}, "chat:archive_thread": {"pk": self.conversation.pk}, "employees:change_detail": {"pk": self.change_request.pk}, "employees:change_decide": {"pk": self.change_request.pk, "decision": "reject"}, "employees:change_cancel": {"pk": self.change_request.pk}, "employees:institution_edit": {"pk": self.institution.pk}, "appeals_admin:detail": {"pk": self.appeal.pk}, "workhours:shift_edit": {"pk": self.shift.pk}, "workhours:photo": {"pk": self.shift.pk, "which": "in"}, "site_admin:list": {"kind": "faq"}, "site_admin:new": {"kind": "faq"}, "site_admin:edit": {"kind": "faq", "pk": self.faq.pk}, "site_admin:delete": {"kind": "faq", "pk": self.faq.pk}, "content:leader_photo": {"pk": self.faq.pk}, "content:institution": {"pk": self.institution.pk}, "content:teacher_photo": {"pk": self.appeal.pk},
+            "employees:department_edit": {"pk": self.child.pk}, "employees:position_edit": {"pk": self.position.pk}, "gallery:file": {"pk": self.media_item.pk, "variant": "thumb"}, "gallery:edit": {"pk": self.media_item.pk}, "gallery:delete": {"pk": self.media_item.pk}, "gallery_public:file": {"pk": self.media_item.pk, "variant": "thumb"}, "reports:school": {"pk": self.institution.pk}, "chat:thread": {"pk": self.conversation.pk}, "chat:archive_thread": {"pk": self.conversation.pk}, "employees:change_detail": {"pk": self.change_request.pk}, "employees:change_decide": {"pk": self.change_request.pk, "decision": "reject"}, "employees:change_cancel": {"pk": self.change_request.pk}, "employees:institution_edit": {"pk": self.institution.pk}, "appeals_admin:detail": {"pk": self.appeal.pk},  "site_admin:list": {"kind": "faq"}, "site_admin:new": {"kind": "faq"}, "site_admin:edit": {"kind": "faq", "pk": self.faq.pk}, "site_admin:delete": {"kind": "faq", "pk": self.faq.pk}, "content:leader_photo": {"pk": self.faq.pk}, "content:institution": {"pk": self.institution.pk}, "content:teacher_photo": {"pk": self.appeal.pk},
             "tasks:detail": {"pk": t}, "tasks:edit": {"pk": t}, "tasks:comment": {"pk": t}, "tasks:attachment_add": {"pk": t},
             "tasks:attachment_download": {"pk": t, "attachment_id": self.attachment.pk}, "tasks:attachment_remove": {"pk": t, "attachment_id": self.attachment.pk},
             "tasks:transition": {"pk": t, "status": "done"},
@@ -161,6 +164,8 @@ class World:
             "reports:export": {"fmt": "xlsx"}, "content:news_detail": {"slug": self.news.slug}, "achievements:detail": {"pk": self.achievement.pk}, "achievements:edit": {"pk": self.achievement.pk}, "achievements:preview": {"pk": self.achievement.pk}, "achievements:step": {"pk": self.achievement.pk, "step": "archive"}, "achievements:image": {"pk": self.achievement_image.pk}, "achievements:video": {"pk": self.achievement.video.pk}, "achievements_public:detail": {"slug": self.pub_achievement.slug}, "achievements_public:image": {"pk": self.pub_image.pk}, "achievements_public:video": {"pk": self.pub_achievement.video.pk}, "portal:preview": {"section": "media"},
             "accounts:password_reset_confirm": {"uidb64": self.uid, "token": self.token},
         }
+        if hasattr(self, "shift"):
+            table.update({"workhours:shift_edit": {"pk": self.shift.pk}, "workhours:photo": {"pk": self.shift.pk, "which": "in"}})
         return table.get(name, {})
 
 

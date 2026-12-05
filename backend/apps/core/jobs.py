@@ -12,6 +12,7 @@ import logging
 from datetime import timedelta
 
 from django.core.management.base import BaseCommand, CommandError
+from django.conf import settings
 from django.db import connection
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -34,12 +35,15 @@ JOBS = {
     "check_scanner": {"label": _("Antivirus xizmatini tekshirish"), "every": 5, "lock": 7_310_005},
     "verify_document_files": {"label": _("Hujjat fayllari yaxlitligini tekshirish"), "every": 7 * 24 * 60, "lock": 7_310_006},
     "scan_documents": {"label": _("Hujjatlarni antivirus bilan qayta tekshirish"), "every": None, "lock": 7_310_007},
-    "purge_work_evidence": {"label": _("Ish vaqti fotolari va koordinatalarini muddati bo‘yicha tozalash"), "every": 24 * 60, "lock": 7_310_010},
     # Two DIFFERENT facts about backups: an archive was written and is readable (backup_create), and a restore of it into a scratch
     # database and directory was actually verified (backup_restore_check). Neither says the copy is off this server.
     "backup_create": {"command": "run_backup", "label": _("Zaxira nusxa yaratildi (arxiv o‘qiladi)"), "every": 24 * 60, "lock": 7_310_008},
     "backup_restore_check": {"command": "run_restore_check", "label": _("Zaxira nusxadan tiklash tekshirildi"), "every": 7 * 24 * 60, "lock": 7_310_009},
 }
+
+
+if getattr(settings, "ENABLE_WORKHOURS", False):  # only while the arrival/departure section is switched on
+    JOBS["purge_work_evidence"] = {"label": _("Ish vaqti fotolari va koordinatalarini muddati bo‘yicha tozalash"), "every": 24 * 60, "lock": 7_310_010}
 
 
 class JobSkipped(Exception):

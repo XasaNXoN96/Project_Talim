@@ -63,9 +63,12 @@ _DOCS_WRITE = ["documents.add_document", "documents.change_document"]
 _DOCS_ALL = ["documents.view_all_documents", "documents.view_confidential_document"]
 _REPORTS = ["reports.view_reports", "reports.export_reports"]
 _REPORTS_PEOPLE = ["reports.view_report_people"]
-_WORK_USE = ["workhours.use_workhours"]
-_WORK_TEAM = ["workhours.view_team"]
-_WORK_FIX = ["workhours.correct_shift"]
+from django.conf import settings  # noqa: E402
+
+_ON = getattr(settings, "ENABLE_WORKHOURS", False)  # the arrival/departure section is switched off by default
+_WORK_USE = ["workhours.use_workhours"] if _ON else []
+_WORK_TEAM = ["workhours.view_team"] if _ON else []
+_WORK_FIX = ["workhours.correct_shift"] if _ON else []
 _SITE = ["content.manage_site"]
 _APPEALS = ["appeals.view_appeal", "appeals.answer_appeal"]
 _USER_ADMIN = ["accounts.view_user", "accounts.manage_users", "accounts.assign_roles", "accounts.unlock_accounts"]

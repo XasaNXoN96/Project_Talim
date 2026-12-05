@@ -1,13 +1,18 @@
 """Work hours: arrive/leave without location, one open shift at most, scoped team view, corrections with a reason, timesheet export."""
 import datetime
+import unittest
 
+from django.apps import apps
 from django.contrib.auth.models import Group
 from django.core.management import call_command
 from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from apps.access.models import RoleAssignment
+if not apps.is_installed("apps.workhours"):
+    raise unittest.SkipTest("the arrival/departure section is switched off (set ENABLE_WORKHOURS=1 to run these tests)")
+
+from apps.access.models import RoleAssignment  # noqa: E402
 from apps.accounts.testing import login_with_two_factor, make_user
 from apps.organization.models import Department, Employee
 

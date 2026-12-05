@@ -60,10 +60,15 @@ INSTALLED_APPS = [
     "apps.documents",
     "apps.notifications",
     "apps.appeals",
-    "apps.workhours",
     "apps.reports",
     "apps.portal",
 ]
+
+# Arrival/departure records («Keldi-ketdi», with photo, position and lateness) are built but SWITCHED OFF: the section is not in the menu, has no URLs and
+# no permissions. Turn it on with ENABLE_WORKHOURS=1 (see docs/WORKHOURS_OPTIONAL.md).
+ENABLE_WORKHOURS = env_bool("ENABLE_WORKHOURS", False)
+if ENABLE_WORKHOURS:
+    INSTALLED_APPS.insert(INSTALLED_APPS.index("apps.reports"), "apps.workhours")
 
 MIDDLEWARE = [
     "apps.core.network.TrustedProxyMiddleware",  # first: decides is_secure() from a TRUSTED proxy only

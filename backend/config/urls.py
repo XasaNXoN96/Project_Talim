@@ -20,7 +20,6 @@ urlpatterns = [
     path("portal/tasks/", include("apps.tasks.urls")),
     path("portal/documents/", include("apps.documents.urls")),
     path("portal/reports/", include("apps.reports.urls")),
-    path("portal/workhours/", include("apps.workhours.urls")),
     path("portal/site/", include("apps.content.site_urls")),
     path("portal/appeals/", include("apps.appeals.manage_urls")),
     path("portal/notifications/", include("apps.notifications.urls")),
@@ -35,3 +34,6 @@ handler400 = "apps.core.views.error_400"
 handler403 = "apps.core.views.error_403"
 handler404 = "apps.core.views.error_404"
 handler500 = "apps.core.views.error_500"
+
+if getattr(settings, "ENABLE_WORKHOURS", False):
+    urlpatterns.insert(0, path("portal/workhours/", include("apps.workhours.urls")))
