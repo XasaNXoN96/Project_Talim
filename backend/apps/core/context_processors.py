@@ -25,6 +25,7 @@ def site(request):
     return {
         "show_admin_hub": can_open_hub(request.user) if hasattr(request, "user") else False,
         "ASSET_V": asset_version(),
+        "WORKHOURS_ON": getattr(settings, "ENABLE_WORKHOURS", False),
         "SITE_NAME": _("Mirzacho‘l tumani Xalq ta’limi bo‘limi"),
         "SITE_SHORT": _("Xalq ta’limi bo‘limi"),
         "SITE_DISTRICT": _("Mirzacho‘l tumani"),

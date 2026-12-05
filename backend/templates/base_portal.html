@@ -45,7 +45,7 @@
       {% else %}
       <a href="{% url 'portal:preview' 'chat' %}" title="{% translate 'Chat' %}" {% if request.resolver_match.url_name == 'preview' and request.resolver_match.kwargs.section == 'chat' %}class="active" aria-current="page"{% endif %}><i data-i="chat" style="display:contents"></i><span>{% translate "Chat" %}</span></a>
       {% endif %}
-      {% if perms.workhours.use_workhours %}
+      {% if WORKHOURS_ON and perms.workhours.use_workhours %}
       <a href="{% url 'workhours:today' %}" title="{% translate 'Keldi-ketdi' %}" {% if request.resolver_match.namespace == 'workhours' %}class="active" aria-current="page"{% endif %}><i data-i="clock" style="display:contents"></i><span>{% translate "Keldi-ketdi" %}</span></a>
       {% endif %}
       {% if perms.content.manage_site %}
