@@ -21,7 +21,10 @@ class SecurityHeadersMiddleware:
         header = "Content-Security-Policy-Report-Only" if settings.CSP_REPORT_ONLY else "Content-Security-Policy"
         if settings.CSP_POLICY:
             response.headers.setdefault(header, settings.CSP_POLICY)
-        response.headers.setdefault("Permissions-Policy", settings.PERMISSIONS_POLICY)
+        policy = settings.PERMISSIONS_POLICY
+        if request.path == "/portal/workhours/":  # the only page that asks for the camera and the position (when a button is pressed)
+            policy = policy.replace("camera=()", "camera=(self)").replace("geolocation=()", "geolocation=(self)")
+        response.headers.setdefault("Permissions-Policy", policy)
         if request.path.startswith(NO_STORE_PREFIXES):
             add_never_cache_headers(response)
         return response

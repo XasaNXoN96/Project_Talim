@@ -410,29 +410,54 @@ def _site_blocks():
 
 
 def _workhours():
-    """Fictitious arrival/departure records for the last two weeks of every employee that has an account (a few are at work now)."""
+    """Fictitious arrival/departure records for the last two weeks (some late, some early, a few outside the zone), selfies for today's presses."""
     import random
 
-    from apps.workhours.models import Shift
+    from apps.workhours import services as wh
+    from apps.workhours.models import Shift, WorkSchedule
 
     if Shift.objects.exists():
         return 0
+    schedule = WorkSchedule.get()
+    schedule.zone_lat, schedule.zone_lng, schedule.zone_radius_m = 40.5240, 68.7604, 300  # demo coordinates of the department building
+    schedule.save()
     rng = random.Random("workhours")
     now = timezone.now()
     made = 0
     people = list(Employee.objects.filter(user__isnull=False))
+
+    def position(outside):
+        # a point inside the zone, or about 2 km away from it
+        off = (0.02 if outside else rng.uniform(-0.0012, 0.0012), rng.uniform(-0.0012, 0.0012))
+        return wh.Evidence(lat=schedule.zone_lat + off[0], lng=schedule.zone_lng + off[1], accuracy=rng.randint(8, 40))
+
     for emp in people:
         for back in range(14, 0, -1):
             day = timezone.localtime(now).date() - datetime.timedelta(days=back)
             if day.weekday() >= 5:
                 continue
-            start = timezone.make_aware(datetime.datetime.combine(day, datetime.time(8, 0))) + datetime.timedelta(minutes=rng.randint(-5, 50))
-            end = start + datetime.timedelta(hours=8, minutes=rng.randint(-20, 45))
-            Shift.objects.create(employee=emp, check_in=start, check_out=end)
+            late = rng.random() < 0.22
+            early = rng.random() < 0.16
+            start = timezone.make_aware(datetime.datetime.combine(day, datetime.time(9, 0))) + datetime.timedelta(minutes=rng.randint(25, 70) if late else rng.randint(-25, 6))
+            end = timezone.make_aware(datetime.datetime.combine(day, datetime.time(17, 0))) + datetime.timedelta(minutes=-rng.randint(40, 180) if early else rng.randint(0, 40))
+            shift = Shift(employee=emp, check_in=start, check_out=end)
+            wh.recompute(shift, schedule)
+            wh._apply_evidence(shift, "in", position(rng.random() < 0.05), schedule)
+            wh._apply_evidence(shift, "out", position(False), schedule)
+            shift.save()
             made += 1
     for k, emp in enumerate(people):
-        if k % 2 == 0:  # half of the people are «at work now»
-            Shift.objects.create(employee=emp, check_in=now - datetime.timedelta(hours=rng.randint(1, 5), minutes=rng.randint(0, 50)))
+        if k % 2 == 0:  # half of the people are «at work now»; their arrival carries a selfie
+            late = k % 4 == 0
+            check_in = timezone.make_aware(datetime.datetime.combine(timezone.localdate(), datetime.time(9, 0))) + datetime.timedelta(minutes=rng.randint(30, 55) if late else rng.randint(-20, 5))
+            if check_in > now:
+                check_in = now - datetime.timedelta(minutes=5)
+            shift = Shift(employee=emp, check_in=check_in)
+            wh.recompute(shift, schedule)
+            ev = position(False)
+            ev.photo = art.portrait_jpeg(900 + k, "adult" if k % 3 else "student", female=bool(k % 2))
+            wh._apply_evidence(shift, "in", ev, schedule)
+            shift.save()
             made += 1
     return made
 

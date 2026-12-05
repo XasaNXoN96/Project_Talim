@@ -1,0 +1,20 @@
+{% extends "base_portal.html" %}
+{% load i18n %}
+{% block title %}{% translate "Ogohlantirish" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Keldi-ketdi haqida ogohlantirish" %}</h1><p>{% translate "Belgilashdan oldin quyidagi qoidalar bilan tanishing." %}</p></div></div>
+<div class="stack" style="max-width:760px">
+  <section class="card card-pad"><ul class="stack" style="margin:0;padding-left:20px">
+    <li><b>{% translate "Foto va joylashuv faqat siz «Keldim» yoki «Ketdim» tugmasini bosgan paytda olinadi." %}</b> {% translate "Kamera va joylashuv fonda ishlamaydi, tizim sizni kuzatmaydi va yo‘lingizni yozmaydi." %}</li>
+    <li>{% translate "Joylashuv ish hududi bilan solishtiriladi: hududdan tashqarida bosilgan belgi rahbarga ko‘rinadi." %}</li>
+    <li>{% blocktranslate with a=schedule.start_time|time:"H:i" b=schedule.end_time|time:"H:i" g=schedule.grace_minutes %}Ish vaqti {{ a }}–{{ b }}. {{ g }} daqiqadan ortiq kechikish yoki erta ketish belgilanadi.{% endblocktranslate %}</li>
+    <li>{% blocktranslate with days=schedule.retention_days %}Foto va aniq koordinatalar {{ days }} kundan keyin o‘chiriladi. Vaqt va «hudud ichida / tashqarida» belgisi saqlanib qoladi.{% endblocktranslate %}</li>
+    <li><b>{% translate "Belgilaringizni rahbaringiz (qamrovi doirasida), kadrlar bo‘limi va administrator ko‘rishi mumkin." %}</b></li>
+    <li>{% translate "Belgilarni o‘zingiz o‘zgartira yoki o‘chira olmaysiz; xato bo‘lsa, kadrlar bo‘limi sabab ko‘rsatib tuzatish kiritadi." %}</li>
+  </ul></section>
+  <form method="post" class="card card-pad" style="display:grid;gap:12px">{% csrf_token %}
+    <label class="check"><input type="checkbox" name="agree" value="1" required> <span>{% translate "Tanishdim va roziman" %}</span></label>
+    <div class="row"><button class="btn btn-primary" type="submit">{% if accepted %}{% translate "Qayta tasdiqlash" %}{% else %}{% translate "Davom etish" %}{% endif %}</button></div>
+  </form>
+</div>
+{% endblock %}

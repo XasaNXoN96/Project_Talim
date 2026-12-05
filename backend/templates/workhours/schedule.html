@@ -1,0 +1,12 @@
+{% extends "base_portal.html" %}
+{% load i18n %}
+{% block title %}{% translate "Ish jadvali" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'workhours:team' %}">{% translate "Kim ishda" %}</a></div><h1>{% translate "Ish jadvali va belgilash qoidalari" %}</h1><p>{% translate "Ish vaqti, ruxsat etilgan kechikish, ish hududi (xaritadagi nuqta va radius) va foto/joylashuv talabi." %}</p></div></div>
+<form method="post" class="card card-pad" style="display:grid;gap:16px;max-width:620px" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert err" role="alert"><span>{{ form.non_field_errors.0 }}</span></div>{% endif %}
+  {% for field in form %}{% include "includes/field.html" with field=field %}{% endfor %}
+  <p class="xs muted">{% translate "Hudud koordinatalarini xaritadan (masalan, Google Maps: binoni bosib, koordinatani nusxalang) oling. Shanba va yakshanba uchun jadval qo‘llanmaydi." %}</p>
+  <div class="row"><button class="btn btn-primary" type="submit">{% translate "Saqlash" %}</button><a class="btn btn-secondary" href="{% url 'workhours:team' %}">{% translate "Bekor qilish" %}</a></div>
+</form>
+{% endblock %}

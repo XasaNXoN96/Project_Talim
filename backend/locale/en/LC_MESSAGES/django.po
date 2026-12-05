@@ -4492,3 +4492,141 @@ msgstr "left"
 
 msgid "tuzatish sababi"
 msgstr "correction reason"
+
+msgid "Ish vaqti: %(a)s–%(b)s. Tugma bosilganda foto va joylashuv olinadi."
+msgstr "Working hours: %(a)s–%(b)s. A photo and your position are taken when you press a button."
+
+msgid "Ogohlantirish"
+msgstr "Notice"
+
+msgid "Bugun %(m)s daqiqa kechikdingiz."
+msgstr "You were %(m)s minutes late today."
+
+msgid "Suratga olish va yuborish"
+msgstr "Take the photo and send"
+
+msgid "Kechikish %(m)s min"
+msgstr "Late %(m)s min"
+
+msgid "Erta ketish %(m)s min"
+msgstr "Left early %(m)s min"
+
+msgid "Yuborilmoqda…"
+msgstr "Sending…"
+
+msgid "Yuborib bo‘lmadi. Qayta urinib ko‘ring."
+msgstr "Could not send. Please try again."
+
+msgid "Joylashuvni aniqlab bo‘lmadi. Brauzerda joylashuvga ruxsat bering."
+msgstr "Could not find your position. Allow location access in the browser."
+
+msgid "Kameradan foydalanib bo‘lmadi. Brauzerda kameraga ruxsat bering."
+msgstr "Could not use the camera. Allow camera access in the browser."
+
+msgid "Keldi-ketdi haqida ogohlantirish"
+msgstr "Notice about arrival and departure records"
+
+msgid "Foto va joylashuv faqat siz «Keldim» yoki «Ketdim» tugmasini bosgan paytda olinadi."
+msgstr "The photo and position are taken only when you press «Arrived» or «Left»."
+
+msgid "Kamera va joylashuv fonda ishlamaydi, tizim sizni kuzatmaydi va yo‘lingizni yozmaydi."
+msgstr "The camera and location do not run in the background; you are not tracked and no route is recorded."
+
+msgid "Joylashuv ish hududi bilan solishtiriladi: hududdan tashqarida bosilgan belgi rahbarga ko‘rinadi."
+msgstr "The position is compared with the work zone; a press outside the zone is visible to the manager."
+
+msgid "Ish vaqti %(a)s–%(b)s. %(g)s daqiqadan ortiq kechikish yoki erta ketish belgilanadi."
+msgstr "Working hours %(a)s–%(b)s. Lateness or leaving early by more than %(g)s min is marked."
+
+msgid "Foto va aniq koordinatalar %(days)s kundan keyin o‘chiriladi. Vaqt va «hudud ichida / tashqarida» belgisi saqlanib qoladi."
+msgstr "Photos and exact coordinates are deleted after %(days)s days. The times and the inside/outside mark stay."
+
+msgid "Ish jadvali"
+msgstr "Work schedule"
+
+msgid "Ish jadvali va belgilash qoidalari"
+msgstr "Work schedule and marking rules"
+
+msgid "Ish vaqti, ruxsat etilgan kechikish, ish hududi (xaritadagi nuqta va radius) va foto/joylashuv talabi."
+msgstr "Working hours, allowed lateness, the work zone (a point on the map and a radius) and the photo/location requirement."
+
+msgid "Hudud koordinatalarini xaritadan (masalan, Google Maps: binoni bosib, koordinatani nusxalang) oling. Shanba va yakshanba uchun jadval qo‘llanmaydi."
+msgstr "Take the zone coordinates from a map (e.g. Google Maps: click the building and copy the coordinates). The schedule is not applied on Saturdays and Sundays."
+
+msgid "foto"
+msgstr "photo"
+
+msgid "Erta ketdi"
+msgstr "Left early"
+
+msgid "Kechikdi"
+msgstr "Late"
+
+msgid "Kechikkan kunlar"
+msgstr "Late days"
+
+msgid "Erta ketgan kunlar"
+msgstr "Early-leave days"
+
+msgid "Ish tugashi boshlanishidan keyin bo‘lishi kerak."
+msgstr "The end must be after the start."
+
+msgid "Kenglik va uzunlikni birga kiriting."
+msgstr "Enter latitude and longitude together."
+
+msgid "Koordinatalar noto‘g‘ri."
+msgstr "Invalid coordinates."
+
+msgid "Saqlash muddati 7 dan 365 kungacha bo‘lsin."
+msgstr "The retention period is 7 to 365 days."
+
+msgid "Jadval saqlandi."
+msgstr "Schedule saved."
+
+msgid "Davom etish uchun «Tanishdim va roziman» belgisini qo‘ying."
+msgstr "Tick «I have read this and agree» to continue."
+
+msgid "Avval ogohlantirish bilan tanishing."
+msgstr "Read the notice first."
+
+msgid "Belgilash uchun foto kerak: kameraga ruxsat bering."
+msgstr "A photo is required: allow camera access."
+
+msgid "Belgilash uchun joylashuv kerak: joylashuvga ruxsat bering."
+msgstr "A position is required: allow location access."
+
+msgid "Kechikkan kunlar "
+msgstr "Late days"
+
+msgid "ish boshlanishi"
+msgstr "start of work"
+
+msgid "ish tugashi"
+msgstr "end of work"
+
+msgid "kechikishga ruxsat (daqiqa)"
+msgstr "allowed lateness (minutes)"
+
+msgid "ish hududi: kenglik"
+msgstr "work zone: latitude"
+
+msgid "ish hududi: uzunlik"
+msgstr "work zone: longitude"
+
+msgid "hudud radiusi (metr)"
+msgstr "zone radius (metres)"
+
+msgid "belgilashda foto majburiy"
+msgstr "photo required when marking"
+
+msgid "belgilashda joylashuv majburiy"
+msgstr "position required when marking"
+
+msgid "foto va koordinatalarni saqlash muddati (kun)"
+msgstr "retention of photos and coordinates (days)"
+
+msgid "ish jadvali"
+msgstr "work schedule"
+
+msgid "Ish vaqti fotolari va koordinatalarini muddati bo‘yicha tozalash"
+msgstr "Purge work-hour photos and coordinates by age"

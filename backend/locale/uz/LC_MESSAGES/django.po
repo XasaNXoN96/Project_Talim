@@ -4492,3 +4492,141 @@ msgstr "ketdi"
 
 msgid "tuzatish sababi"
 msgstr "tuzatish sababi"
+
+msgid "Ish vaqti: %(a)s–%(b)s. Tugma bosilganda foto va joylashuv olinadi."
+msgstr "Ish vaqti: %(a)s–%(b)s. Tugma bosilganda foto va joylashuv olinadi."
+
+msgid "Ogohlantirish"
+msgstr "Ogohlantirish"
+
+msgid "Bugun %(m)s daqiqa kechikdingiz."
+msgstr "Bugun %(m)s daqiqa kechikdingiz."
+
+msgid "Suratga olish va yuborish"
+msgstr "Suratga olish va yuborish"
+
+msgid "Kechikish %(m)s min"
+msgstr "Kechikish %(m)s min"
+
+msgid "Erta ketish %(m)s min"
+msgstr "Erta ketish %(m)s min"
+
+msgid "Yuborilmoqda…"
+msgstr "Yuborilmoqda…"
+
+msgid "Yuborib bo‘lmadi. Qayta urinib ko‘ring."
+msgstr "Yuborib bo‘lmadi. Qayta urinib ko‘ring."
+
+msgid "Joylashuvni aniqlab bo‘lmadi. Brauzerda joylashuvga ruxsat bering."
+msgstr "Joylashuvni aniqlab bo‘lmadi. Brauzerda joylashuvga ruxsat bering."
+
+msgid "Kameradan foydalanib bo‘lmadi. Brauzerda kameraga ruxsat bering."
+msgstr "Kameradan foydalanib bo‘lmadi. Brauzerda kameraga ruxsat bering."
+
+msgid "Keldi-ketdi haqida ogohlantirish"
+msgstr "Keldi-ketdi haqida ogohlantirish"
+
+msgid "Foto va joylashuv faqat siz «Keldim» yoki «Ketdim» tugmasini bosgan paytda olinadi."
+msgstr "Foto va joylashuv faqat siz «Keldim» yoki «Ketdim» tugmasini bosgan paytda olinadi."
+
+msgid "Kamera va joylashuv fonda ishlamaydi, tizim sizni kuzatmaydi va yo‘lingizni yozmaydi."
+msgstr "Kamera va joylashuv fonda ishlamaydi, tizim sizni kuzatmaydi va yo‘lingizni yozmaydi."
+
+msgid "Joylashuv ish hududi bilan solishtiriladi: hududdan tashqarida bosilgan belgi rahbarga ko‘rinadi."
+msgstr "Joylashuv ish hududi bilan solishtiriladi: hududdan tashqarida bosilgan belgi rahbarga ko‘rinadi."
+
+msgid "Ish vaqti %(a)s–%(b)s. %(g)s daqiqadan ortiq kechikish yoki erta ketish belgilanadi."
+msgstr "Ish vaqti %(a)s–%(b)s. %(g)s daqiqadan ortiq kechikish yoki erta ketish belgilanadi."
+
+msgid "Foto va aniq koordinatalar %(days)s kundan keyin o‘chiriladi. Vaqt va «hudud ichida / tashqarida» belgisi saqlanib qoladi."
+msgstr "Foto va aniq koordinatalar %(days)s kundan keyin o‘chiriladi. Vaqt va «hudud ichida / tashqarida» belgisi saqlanib qoladi."
+
+msgid "Ish jadvali"
+msgstr "Ish jadvali"
+
+msgid "Ish jadvali va belgilash qoidalari"
+msgstr "Ish jadvali va belgilash qoidalari"
+
+msgid "Ish vaqti, ruxsat etilgan kechikish, ish hududi (xaritadagi nuqta va radius) va foto/joylashuv talabi."
+msgstr "Ish vaqti, ruxsat etilgan kechikish, ish hududi (xaritadagi nuqta va radius) va foto/joylashuv talabi."
+
+msgid "Hudud koordinatalarini xaritadan (masalan, Google Maps: binoni bosib, koordinatani nusxalang) oling. Shanba va yakshanba uchun jadval qo‘llanmaydi."
+msgstr "Hudud koordinatalarini xaritadan (masalan, Google Maps: binoni bosib, koordinatani nusxalang) oling. Shanba va yakshanba uchun jadval qo‘llanmaydi."
+
+msgid "foto"
+msgstr "foto"
+
+msgid "Erta ketdi"
+msgstr "Erta ketdi"
+
+msgid "Kechikdi"
+msgstr "Kechikdi"
+
+msgid "Kechikkan kunlar"
+msgstr "Kechikkan kunlar"
+
+msgid "Erta ketgan kunlar"
+msgstr "Erta ketgan kunlar"
+
+msgid "Ish tugashi boshlanishidan keyin bo‘lishi kerak."
+msgstr "Ish tugashi boshlanishidan keyin bo‘lishi kerak."
+
+msgid "Kenglik va uzunlikni birga kiriting."
+msgstr "Kenglik va uzunlikni birga kiriting."
+
+msgid "Koordinatalar noto‘g‘ri."
+msgstr "Koordinatalar noto‘g‘ri."
+
+msgid "Saqlash muddati 7 dan 365 kungacha bo‘lsin."
+msgstr "Saqlash muddati 7 dan 365 kungacha bo‘lsin."
+
+msgid "Jadval saqlandi."
+msgstr "Jadval saqlandi."
+
+msgid "Davom etish uchun «Tanishdim va roziman» belgisini qo‘ying."
+msgstr "Davom etish uchun «Tanishdim va roziman» belgisini qo‘ying."
+
+msgid "Avval ogohlantirish bilan tanishing."
+msgstr "Avval ogohlantirish bilan tanishing."
+
+msgid "Belgilash uchun foto kerak: kameraga ruxsat bering."
+msgstr "Belgilash uchun foto kerak: kameraga ruxsat bering."
+
+msgid "Belgilash uchun joylashuv kerak: joylashuvga ruxsat bering."
+msgstr "Belgilash uchun joylashuv kerak: joylashuvga ruxsat bering."
+
+msgid "Kechikkan kunlar "
+msgstr "Kechikkan kunlar "
+
+msgid "ish boshlanishi"
+msgstr "ish boshlanishi"
+
+msgid "ish tugashi"
+msgstr "ish tugashi"
+
+msgid "kechikishga ruxsat (daqiqa)"
+msgstr "kechikishga ruxsat (daqiqa)"
+
+msgid "ish hududi: kenglik"
+msgstr "ish hududi: kenglik"
+
+msgid "ish hududi: uzunlik"
+msgstr "ish hududi: uzunlik"
+
+msgid "hudud radiusi (metr)"
+msgstr "hudud radiusi (metr)"
+
+msgid "belgilashda foto majburiy"
+msgstr "belgilashda foto majburiy"
+
+msgid "belgilashda joylashuv majburiy"
+msgstr "belgilashda joylashuv majburiy"
+
+msgid "foto va koordinatalarni saqlash muddati (kun)"
+msgstr "foto va koordinatalarni saqlash muddati (kun)"
+
+msgid "ish jadvali"
+msgstr "ish jadvali"
+
+msgid "Ish vaqti fotolari va koordinatalarini muddati bo‘yicha tozalash"
+msgstr "Ish vaqti fotolari va koordinatalarini muddati bo‘yicha tozalash"

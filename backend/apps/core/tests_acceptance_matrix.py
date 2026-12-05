@@ -161,6 +161,8 @@ class RouteMatrixTests(TestCase):
                 tampered["step"] = "no-such-step"
             if "section" in tampered:
                 tampered["section"] = "no-such-section"
+            if "which" in tampered:
+                tampered["which"] = "no-such-side"
             if "kind" in tampered:
                 tampered["kind"] = "no-such-kind"
             if "token" in tampered:

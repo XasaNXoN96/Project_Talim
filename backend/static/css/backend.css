@@ -446,3 +446,6 @@ img.av { object-fit: cover; object-position: center 12%; }
 .wh-now { display: grid; gap: 14px; max-width: 560px; } .wh-status { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; } .wh-status .dot { width: 12px; height: 12px; border-radius: 50%; background: #b8c2d6; } .wh-status.in .dot { background: #12a05c; box-shadow: 0 0 0 5px rgba(18,160,92,.18); }
 .wh-total { color: var(--text-2); }
 table.ts th, table.ts td { text-align: center; padding: 6px 4px; font-size: 12px; min-width: 38px; } table.ts th:first-child, table.ts td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); min-width: 170px; } table.ts td.on { background: #e8f6ee; color: #0e7a46; font-weight: 600; }
+.wh-camera { display: grid; gap: 10px; max-width: 420px; } .wh-camera video { width: 100%; border-radius: 14px; background: #000; transform: scaleX(-1); aspect-ratio: 4 / 3; object-fit: cover; }
+table.ts td.bad, .t td.bad { color: var(--err); font-weight: 700; }
+.alert[hidden] { display: none !important; }

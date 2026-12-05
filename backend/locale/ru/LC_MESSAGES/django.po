@@ -4492,3 +4492,141 @@ msgstr "ушёл"
 
 msgid "tuzatish sababi"
 msgstr "причина исправления"
+
+msgid "Ish vaqti: %(a)s–%(b)s. Tugma bosilganda foto va joylashuv olinadi."
+msgstr "Рабочее время: %(a)s–%(b)s. При нажатии кнопки записываются фото и местоположение."
+
+msgid "Ogohlantirish"
+msgstr "Предупреждение"
+
+msgid "Bugun %(m)s daqiqa kechikdingiz."
+msgstr "Сегодня вы опоздали на %(m)s мин."
+
+msgid "Suratga olish va yuborish"
+msgstr "Сфотографировать и отправить"
+
+msgid "Kechikish %(m)s min"
+msgstr "Опоздание %(m)s мин"
+
+msgid "Erta ketish %(m)s min"
+msgstr "Ранний уход %(m)s мин"
+
+msgid "Yuborilmoqda…"
+msgstr "Отправка…"
+
+msgid "Yuborib bo‘lmadi. Qayta urinib ko‘ring."
+msgstr "Не удалось отправить. Попробуйте ещё раз."
+
+msgid "Joylashuvni aniqlab bo‘lmadi. Brauzerda joylashuvga ruxsat bering."
+msgstr "Не удалось определить местоположение. Разрешите доступ к геолокации в браузере."
+
+msgid "Kameradan foydalanib bo‘lmadi. Brauzerda kameraga ruxsat bering."
+msgstr "Не удалось использовать камеру. Разрешите доступ к камере в браузере."
+
+msgid "Keldi-ketdi haqida ogohlantirish"
+msgstr "Предупреждение об учёте прихода и ухода"
+
+msgid "Foto va joylashuv faqat siz «Keldim» yoki «Ketdim» tugmasini bosgan paytda olinadi."
+msgstr "Фото и местоположение записываются только в момент нажатия «Пришёл» или «Ушёл»."
+
+msgid "Kamera va joylashuv fonda ishlamaydi, tizim sizni kuzatmaydi va yo‘lingizni yozmaydi."
+msgstr "Камера и геолокация не работают в фоне, система за вами не следит и маршрут не записывает."
+
+msgid "Joylashuv ish hududi bilan solishtiriladi: hududdan tashqarida bosilgan belgi rahbarga ko‘rinadi."
+msgstr "Местоположение сравнивается с рабочей зоной: отметка вне зоны видна руководителю."
+
+msgid "Ish vaqti %(a)s–%(b)s. %(g)s daqiqadan ortiq kechikish yoki erta ketish belgilanadi."
+msgstr "Рабочее время %(a)s–%(b)s. Опоздание или ранний уход более %(g)s мин отмечаются."
+
+msgid "Foto va aniq koordinatalar %(days)s kundan keyin o‘chiriladi. Vaqt va «hudud ichida / tashqarida» belgisi saqlanib qoladi."
+msgstr "Фото и точные координаты удаляются через %(days)s дн. Время и отметка «в зоне / вне зоны» остаются."
+
+msgid "Ish jadvali"
+msgstr "График работы"
+
+msgid "Ish jadvali va belgilash qoidalari"
+msgstr "График работы и правила отметки"
+
+msgid "Ish vaqti, ruxsat etilgan kechikish, ish hududi (xaritadagi nuqta va radius) va foto/joylashuv talabi."
+msgstr "Рабочее время, допустимое опоздание, рабочая зона (точка на карте и радиус) и требование фото и геолокации."
+
+msgid "Hudud koordinatalarini xaritadan (masalan, Google Maps: binoni bosib, koordinatani nusxalang) oling. Shanba va yakshanba uchun jadval qo‘llanmaydi."
+msgstr "Координаты зоны берите с карты (например, Google Maps: нажмите на здание и скопируйте координаты). По субботам и воскресеньям график не применяется."
+
+msgid "foto"
+msgstr "фото"
+
+msgid "Erta ketdi"
+msgstr "Ушёл раньше"
+
+msgid "Kechikdi"
+msgstr "Опоздал"
+
+msgid "Kechikkan kunlar"
+msgstr "Дней с опозданием"
+
+msgid "Erta ketgan kunlar"
+msgstr "Дней с ранним уходом"
+
+msgid "Ish tugashi boshlanishidan keyin bo‘lishi kerak."
+msgstr "Конец работы должен быть позже начала."
+
+msgid "Kenglik va uzunlikni birga kiriting."
+msgstr "Укажите широту и долготу вместе."
+
+msgid "Koordinatalar noto‘g‘ri."
+msgstr "Координаты неверны."
+
+msgid "Saqlash muddati 7 dan 365 kungacha bo‘lsin."
+msgstr "Срок хранения — от 7 до 365 дней."
+
+msgid "Jadval saqlandi."
+msgstr "График сохранён."
+
+msgid "Davom etish uchun «Tanishdim va roziman» belgisini qo‘ying."
+msgstr "Чтобы продолжить, отметьте «Ознакомлен и согласен»."
+
+msgid "Avval ogohlantirish bilan tanishing."
+msgstr "Сначала ознакомьтесь с предупреждением."
+
+msgid "Belgilash uchun foto kerak: kameraga ruxsat bering."
+msgstr "Для отметки нужно фото: разрешите доступ к камере."
+
+msgid "Belgilash uchun joylashuv kerak: joylashuvga ruxsat bering."
+msgstr "Для отметки нужно местоположение: разрешите геолокацию."
+
+msgid "Kechikkan kunlar "
+msgstr "Дней с опозданием"
+
+msgid "ish boshlanishi"
+msgstr "начало работы"
+
+msgid "ish tugashi"
+msgstr "конец работы"
+
+msgid "kechikishga ruxsat (daqiqa)"
+msgstr "допустимое опоздание (минут)"
+
+msgid "ish hududi: kenglik"
+msgstr "рабочая зона: широта"
+
+msgid "ish hududi: uzunlik"
+msgstr "рабочая зона: долгота"
+
+msgid "hudud radiusi (metr)"
+msgstr "радиус зоны (метров)"
+
+msgid "belgilashda foto majburiy"
+msgstr "фото обязательно при отметке"
+
+msgid "belgilashda joylashuv majburiy"
+msgstr "местоположение обязательно при отметке"
+
+msgid "foto va koordinatalarni saqlash muddati (kun)"
+msgstr "срок хранения фото и координат (дней)"
+
+msgid "ish jadvali"
+msgstr "график работы"
+
+msgid "Ish vaqti fotolari va koordinatalarini muddati bo‘yicha tozalash"
+msgstr "Очистка фото и координат учёта времени по сроку"

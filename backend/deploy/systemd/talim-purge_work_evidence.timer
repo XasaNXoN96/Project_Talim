@@ -1,0 +1,12 @@
+# Daily: photos and coordinates of work-hour presses older than the retention period (default 90 days) are wiped (the times and the inside/outside flags stay).
+[Unit]
+Description=Talim portal schedule: purge_work_evidence
+
+[Timer]
+OnCalendar=*-*-* 03:41:00
+Persistent=true
+RandomizedDelaySec=300
+Unit=talim-job@purge_work_evidence.service
+
+[Install]
+WantedBy=timers.target

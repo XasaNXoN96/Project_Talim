@@ -1,22 +1,30 @@
 {% extends "base_portal.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% translate "Ish vaqti" %}{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>{% translate "Keldi-ketdi" %}</h1><p>{% translate "Ish kunini boshlaganingizda «Keldim», tugatganingizda «Ketdim» tugmasini bosing. Joylashuv qayd etilmaydi." %}</p></div></div>
+<div class="page-head"><div><h1>{% translate "Keldi-ketdi" %}</h1><p>{% blocktranslate with a=schedule.start_time|time:"H:i" b=schedule.end_time|time:"H:i" %}Ish vaqti: {{ a }}–{{ b }}. Tugma bosilganda foto va joylashuv olinadi.{% endblocktranslate %} <a href="{% url 'workhours:notice' %}">{% translate "Ogohlantirish" %}</a></p></div></div>
 {% if not employee %}
 <div class="card empty"><div class="ic-chip c-orange" data-i="f-doc"></div><h3>{% translate "Sizning hisobingizga xodim kartasi biriktirilmagan" %}</h3><p>{% translate "Kadrlar bo‘limiga murojaat qiling." %}</p></div>
 {% else %}
-<section class="card card-pad wh-now">
+<section class="card card-pad wh-now" id="wh" data-photo="{% if schedule.require_photo %}1{% endif %}" data-geo="{% if schedule.require_location %}1{% endif %}"
+  data-sending="{% translate 'Yuborilmoqda…' %}" data-failed="{% translate 'Yuborib bo‘lmadi. Qayta urinib ko‘ring.' %}" data-locating="{% translate 'Joylashuv aniqlanmoqda…' %}"
+  data-nogeo="{% translate 'Joylashuvni aniqlab bo‘lmadi. Brauzerda joylashuvga ruxsat bering.' %}" data-nocam="{% translate 'Kameradan foydalanib bo‘lmadi. Brauzerda kameraga ruxsat bering.' %}">
   <div class="wh-status {% if current %}in{% endif %}"><span class="dot"></span>{% if current %}{% blocktranslate with t=current.check_in|time:"H:i" %}Siz ishdasiz, kelgan vaqt: {{ t }}{% endblocktranslate %}{% else %}{% translate "Siz hozir ishda emassiz" %}{% endif %}</div>
+  {% if current and current.late_minutes > grace %}<div class="alert warn"><span>{% blocktranslate with m=current.late_minutes %}Bugun {{ m }} daqiqa kechikdingiz.{% endblocktranslate %}</span></div>{% endif %}
   <div class="wh-total">{% translate "Bugun jami" %}: <b>{{ today_total }}</b></div>
-  <form method="post" class="row wrap">{% csrf_token %}
-    <button class="btn btn-primary btn-lg" name="action" value="arrive" type="submit" {% if current %}disabled{% endif %}><span data-i="clock" data-c="sm"></span> {% translate "Keldim" %}</button>
-    <button class="btn btn-secondary btn-lg" name="action" value="leave" type="submit" {% if not current %}disabled{% endif %}>{% translate "Ketdim" %}</button>
+  <form method="post" class="row wrap" data-wh-form>{% csrf_token %}
+    <button class="btn btn-primary btn-lg" type="button" data-act="arrive" {% if current %}disabled data-off="1"{% endif %}><span data-i="clock" data-c="sm"></span> {% translate "Keldim" %}</button>
+    <button class="btn btn-secondary btn-lg" type="button" data-act="leave" {% if not current %}disabled data-off="1"{% endif %}>{% translate "Ketdim" %}</button>
   </form>
+  <div id="wh-msg" class="alert" role="status" hidden></div>
+  <div id="wh-camera" class="wh-camera" hidden><video id="wh-video" playsinline muted autoplay></video>
+    <div class="row wrap"><button class="btn btn-primary" type="button" id="wh-shot">{% translate "Suratga olish va yuborish" %}</button><button class="btn btn-secondary" type="button" id="wh-cancel">{% translate "Bekor qilish" %}</button></div></div>
 </section>
 <h2 style="font-size:18px;margin:22px 0 10px">{% translate "Oxirgi 14 kun" %}</h2>
-{% if shifts %}<div class="table-wrap"><table class="t stack-m"><thead><tr><th>{% translate "Sana" %}</th><th>{% translate "Keldi" %}</th><th>{% translate "Ketdi" %}</th><th>{% translate "Davomiyligi" %}</th><th>{% translate "Izoh" %}</th></tr></thead><tbody>
-{% for s in shifts %}<tr><td class="nw">{{ s.check_in|date:"d.m.Y" }}</td><td>{{ s.check_in|time:"H:i" }}</td><td>{% if s.check_out %}{{ s.check_out|time:"H:i" }}{% else %}<span class="badge b-ok plain">{% translate "ishda" %}</span>{% endif %}</td><td>{{ s.duration_text }}</td><td>{% if s.correction_reason %}<span class="xs muted">{% translate "Tuzatilgan" %}: {{ s.correction_reason }}</span>{% else %}{{ s.note|default:"—" }}{% endif %}</td></tr>{% endfor %}
+{% if shifts %}<div class="table-wrap"><table class="t stack-m"><thead><tr><th>{% translate "Sana" %}</th><th>{% translate "Keldi" %}</th><th>{% translate "Ketdi" %}</th><th>{% translate "Davomiyligi" %}</th><th>{% translate "Holat" %}</th></tr></thead><tbody>
+{% for s in shifts %}<tr><td class="nw">{{ s.check_in|date:"d.m.Y" }}</td><td>{{ s.check_in|time:"H:i" }}</td><td>{% if s.check_out %}{{ s.check_out|time:"H:i" }}{% else %}<span class="badge b-ok plain">{% translate "ishda" %}</span>{% endif %}</td><td>{{ s.duration_text }}</td>
+<td>{% if s.late_minutes > grace %}<span class="badge b-warn">{% blocktranslate with m=s.late_minutes %}Kechikish {{ m }} min{% endblocktranslate %}</span> {% endif %}{% if s.early_minutes > grace %}<span class="badge b-err">{% blocktranslate with m=s.early_minutes %}Erta ketish {{ m }} min{% endblocktranslate %}</span> {% endif %}{% if s.in_outside or s.out_outside %}<span class="badge b-info">{% translate "Hududdan tashqarida" %}</span> {% endif %}{% if s.correction_reason %}<span class="xs muted">{% translate "Tuzatilgan" %}: {{ s.correction_reason }}</span>{% endif %}</td></tr>{% endfor %}
 </tbody></table></div>{% else %}<p class="muted">{% translate "Yozuvlar hali yo‘q." %}</p>{% endif %}
+<script src="{% static 'js/workhours.js' %}?v={{ ASSET_V }}"></script>
 {% endif %}
 {% endblock %}
