@@ -409,6 +409,34 @@ def _site_blocks():
     return made
 
 
+def _workhours():
+    """Fictitious arrival/departure records for the last two weeks of every employee that has an account (a few are at work now)."""
+    import random
+
+    from apps.workhours.models import Shift
+
+    if Shift.objects.exists():
+        return 0
+    rng = random.Random("workhours")
+    now = timezone.now()
+    made = 0
+    people = list(Employee.objects.filter(user__isnull=False))
+    for emp in people:
+        for back in range(14, 0, -1):
+            day = timezone.localtime(now).date() - datetime.timedelta(days=back)
+            if day.weekday() >= 5:
+                continue
+            start = timezone.make_aware(datetime.datetime.combine(day, datetime.time(8, 0))) + datetime.timedelta(minutes=rng.randint(-5, 50))
+            end = start + datetime.timedelta(hours=8, minutes=rng.randint(-20, 45))
+            Shift.objects.create(employee=emp, check_in=start, check_out=end)
+            made += 1
+    for k, emp in enumerate(people):
+        if k % 2 == 0:  # half of the people are «at work now»
+            Shift.objects.create(employee=emp, check_in=now - datetime.timedelta(hours=rng.randint(1, 5), minutes=rng.randint(0, 50)))
+            made += 1
+    return made
+
+
 def seed_rich(admin, users, schools, directors, stdout=None):
     """Add the large demo content. `schools` = the three base schools; the extra ones are created here."""
     extra = [Institution.objects.get_or_create(name=n, defaults={"kind": k, "head_name": h, "is_published": p})[0] for n, k, h, p in MORE_SCHOOLS]
@@ -425,6 +453,7 @@ def seed_rich(admin, users, schools, directors, stdout=None):
         "notifications": _notifications(users, directors),
         "appeals": _appeals(users),
         "home blocks": _site_blocks(),
+        "work records": _workhours(),
     }
     if stdout is not None:
         stdout.write("Rich content added: " + ", ".join(f"{k}: {v}" for k, v in counts.items()))

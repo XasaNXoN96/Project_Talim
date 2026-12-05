@@ -441,3 +441,8 @@ img.av { object-fit: cover; object-position: center 12%; }
 .faq { display: grid; gap: 10px; } .faq details { padding: 0; } .faq summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 10px; } .faq summary::-webkit-details-marker { display: none; } .faq summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--brand-600); transition: transform .2s; } .faq details[open] summary::after { content: "–"; }
 .faq details p { margin: 0; padding: 0 16px 16px; color: var(--text-2); }
 .district-map { aspect-ratio: 100 / 44; }
+
+/* ---- Work hours ---- */
+.wh-now { display: grid; gap: 14px; max-width: 560px; } .wh-status { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; } .wh-status .dot { width: 12px; height: 12px; border-radius: 50%; background: #b8c2d6; } .wh-status.in .dot { background: #12a05c; box-shadow: 0 0 0 5px rgba(18,160,92,.18); }
+.wh-total { color: var(--text-2); }
+table.ts th, table.ts td { text-align: center; padding: 6px 4px; font-size: 12px; min-width: 38px; } table.ts th:first-child, table.ts td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); min-width: 170px; } table.ts td.on { background: #e8f6ee; color: #0e7a46; font-weight: 600; }

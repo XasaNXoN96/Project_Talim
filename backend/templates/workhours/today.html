@@ -1,0 +1,22 @@
+{% extends "base_portal.html" %}
+{% load i18n %}
+{% block title %}{% translate "Ish vaqti" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Keldi-ketdi" %}</h1><p>{% translate "Ish kunini boshlaganingizda «Keldim», tugatganingizda «Ketdim» tugmasini bosing. Joylashuv qayd etilmaydi." %}</p></div></div>
+{% if not employee %}
+<div class="card empty"><div class="ic-chip c-orange" data-i="f-doc"></div><h3>{% translate "Sizning hisobingizga xodim kartasi biriktirilmagan" %}</h3><p>{% translate "Kadrlar bo‘limiga murojaat qiling." %}</p></div>
+{% else %}
+<section class="card card-pad wh-now">
+  <div class="wh-status {% if current %}in{% endif %}"><span class="dot"></span>{% if current %}{% blocktranslate with t=current.check_in|time:"H:i" %}Siz ishdasiz, kelgan vaqt: {{ t }}{% endblocktranslate %}{% else %}{% translate "Siz hozir ishda emassiz" %}{% endif %}</div>
+  <div class="wh-total">{% translate "Bugun jami" %}: <b>{{ today_total }}</b></div>
+  <form method="post" class="row wrap">{% csrf_token %}
+    <button class="btn btn-primary btn-lg" name="action" value="arrive" type="submit" {% if current %}disabled{% endif %}><span data-i="clock" data-c="sm"></span> {% translate "Keldim" %}</button>
+    <button class="btn btn-secondary btn-lg" name="action" value="leave" type="submit" {% if not current %}disabled{% endif %}>{% translate "Ketdim" %}</button>
+  </form>
+</section>
+<h2 style="font-size:18px;margin:22px 0 10px">{% translate "Oxirgi 14 kun" %}</h2>
+{% if shifts %}<div class="table-wrap"><table class="t stack-m"><thead><tr><th>{% translate "Sana" %}</th><th>{% translate "Keldi" %}</th><th>{% translate "Ketdi" %}</th><th>{% translate "Davomiyligi" %}</th><th>{% translate "Izoh" %}</th></tr></thead><tbody>
+{% for s in shifts %}<tr><td class="nw">{{ s.check_in|date:"d.m.Y" }}</td><td>{{ s.check_in|time:"H:i" }}</td><td>{% if s.check_out %}{{ s.check_out|time:"H:i" }}{% else %}<span class="badge b-ok plain">{% translate "ishda" %}</span>{% endif %}</td><td>{{ s.duration_text }}</td><td>{% if s.correction_reason %}<span class="xs muted">{% translate "Tuzatilgan" %}: {{ s.correction_reason }}</span>{% else %}{{ s.note|default:"—" }}{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">{% translate "Yozuvlar hali yo‘q." %}</p>{% endif %}
+{% endif %}
+{% endblock %}

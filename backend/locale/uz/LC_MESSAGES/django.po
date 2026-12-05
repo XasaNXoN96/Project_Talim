@@ -4369,3 +4369,126 @@ msgstr "xaritada: chapdan (0-100)"
 
 msgid "xaritada: yuqoridan (0-100)"
 msgstr "xaritada: yuqoridan (0-100)"
+
+msgid "Ish vaqti"
+msgstr "Ish vaqti"
+
+msgid "Keldi-ketdi"
+msgstr "Keldi-ketdi"
+
+msgid "Ish kunini boshlaganingizda «Keldim», tugatganingizda «Ketdim» tugmasini bosing. Joylashuv qayd etilmaydi."
+msgstr "Ish kunini boshlaganingizda «Keldim», tugatganingizda «Ketdim» tugmasini bosing. Joylashuv qayd etilmaydi."
+
+msgid "Sizning hisobingizga xodim kartasi biriktirilmagan"
+msgstr "Sizning hisobingizga xodim kartasi biriktirilmagan"
+
+msgid "Siz ishdasiz, kelgan vaqt: %(t)s"
+msgstr "Siz ishdasiz, kelgan vaqt: %(t)s"
+
+msgid "Siz hozir ishda emassiz"
+msgstr "Siz hozir ishda emassiz"
+
+msgid "Bugun jami"
+msgstr "Bugun jami"
+
+msgid "Keldim"
+msgstr "Keldim"
+
+msgid "Ketdim"
+msgstr "Ketdim"
+
+msgid "Oxirgi 14 kun"
+msgstr "Oxirgi 14 kun"
+
+msgid "Keldi"
+msgstr "Keldi"
+
+msgid "Ketdi"
+msgstr "Ketdi"
+
+msgid "Davomiyligi"
+msgstr "Davomiyligi"
+
+msgid "Tuzatilgan"
+msgstr "Tuzatilgan"
+
+msgid "Yozuvlar hali yo‘q."
+msgstr "Yozuvlar hali yo‘q."
+
+msgid "Kim ishda"
+msgstr "Kim ishda"
+
+msgid "Hozir ishda: %(a)s / %(t)s"
+msgstr "Hozir ishda: %(a)s / %(t)s"
+
+msgid "Oylik tabel"
+msgstr "Oylik tabel"
+
+msgid "Ism bo‘yicha qidirish"
+msgstr "Ism bo‘yicha qidirish"
+
+msgid "Ketishi qayd etilmagan"
+msgstr "Ketishi qayd etilmagan"
+
+msgid "Ishda emas"
+msgstr "Ishda emas"
+
+msgid "Bugun keldi"
+msgstr "Bugun keldi"
+
+msgid "Tuzatish"
+msgstr "Tuzatish"
+
+msgid "Qo‘lda qo‘shish"
+msgstr "Qo‘lda qo‘shish"
+
+msgid "Jami soat"
+msgstr "Jami soat"
+
+msgid "Yozuvni tuzatish"
+msgstr "Yozuvni tuzatish"
+
+msgid "Yozuvni qo‘lda qo‘shish"
+msgstr "Yozuvni qo‘lda qo‘shish"
+
+msgid "Har bir tuzatish kim tomonidan va qachon qilingani bilan saqlanadi."
+msgstr "Har bir tuzatish kim tomonidan va qachon qilingani bilan saqlanadi."
+
+msgid "Tuzatish sababi (majburiy)"
+msgstr "Tuzatish sababi (majburiy)"
+
+msgid "Ketish vaqti kelish vaqtidan oldin bo‘lishi mumkin emas."
+msgstr "Ketish vaqti kelish vaqtidan oldin bo‘lishi mumkin emas."
+
+msgid "Bitta smena 24 soatdan oshmasligi kerak."
+msgstr "Bitta smena 24 soatdan oshmasligi kerak."
+
+msgid "Bu xodimda allaqachon ochiq smena bor."
+msgstr "Bu xodimda allaqachon ochiq smena bor."
+
+msgid "Yozuv saqlandi."
+msgstr "Yozuv saqlandi."
+
+msgid "Kelishingiz qayd etildi."
+msgstr "Kelishingiz qayd etildi."
+
+msgid "Siz allaqachon ishdasiz."
+msgstr "Siz allaqachon ishdasiz."
+
+msgid "Ketishingiz qayd etildi."
+msgstr "Ketishingiz qayd etildi."
+
+msgid "Ochiq smena yo‘q: avval «Keldim» tugmasini bosing."
+msgstr "Ochiq smena yo‘q: avval «Keldim» tugmasini bosing."
+
+msgid "Ish kunlari"
+msgstr "Ish kunlari"
+
+msgid "keldi"
+msgstr "keldi"
+
+msgid "ketdi"
+msgstr "ketdi"
+
+msgid "tuzatish sababi"
+msgstr "tuzatish sababi"

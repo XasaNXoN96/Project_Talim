@@ -4369,3 +4369,126 @@ msgstr "на карте: слева (0–100)"
 
 msgid "xaritada: yuqoridan (0-100)"
 msgstr "на карте: сверху (0–100)"
+
+msgid "Ish vaqti"
+msgstr "Рабочее время"
+
+msgid "Keldi-ketdi"
+msgstr "Приход-уход"
+
+msgid "Ish kunini boshlaganingizda «Keldim», tugatganingizda «Ketdim» tugmasini bosing. Joylashuv qayd etilmaydi."
+msgstr "В начале рабочего дня нажмите «Пришёл», в конце — «Ушёл». Местоположение не записывается."
+
+msgid "Sizning hisobingizga xodim kartasi biriktirilmagan"
+msgstr "К вашей учётной записи не привязана карточка сотрудника"
+
+msgid "Siz ishdasiz, kelgan vaqt: %(t)s"
+msgstr "Вы на работе, пришли в %(t)s"
+
+msgid "Siz hozir ishda emassiz"
+msgstr "Сейчас вы не на работе"
+
+msgid "Bugun jami"
+msgstr "Сегодня всего"
+
+msgid "Keldim"
+msgstr "Пришёл"
+
+msgid "Ketdim"
+msgstr "Ушёл"
+
+msgid "Oxirgi 14 kun"
+msgstr "Последние 14 дней"
+
+msgid "Keldi"
+msgstr "Пришёл"
+
+msgid "Ketdi"
+msgstr "Ушёл"
+
+msgid "Davomiyligi"
+msgstr "Длительность"
+
+msgid "Tuzatilgan"
+msgstr "Исправлено"
+
+msgid "Yozuvlar hali yo‘q."
+msgstr "Записей пока нет."
+
+msgid "Kim ishda"
+msgstr "Кто на работе"
+
+msgid "Hozir ishda: %(a)s / %(t)s"
+msgstr "Сейчас на работе: %(a)s из %(t)s"
+
+msgid "Oylik tabel"
+msgstr "Табель за месяц"
+
+msgid "Ism bo‘yicha qidirish"
+msgstr "Поиск по имени"
+
+msgid "Ketishi qayd etilmagan"
+msgstr "Уход не отмечен"
+
+msgid "Ishda emas"
+msgstr "Не на работе"
+
+msgid "Bugun keldi"
+msgstr "Пришёл сегодня"
+
+msgid "Tuzatish"
+msgstr "Исправить"
+
+msgid "Qo‘lda qo‘shish"
+msgstr "Добавить вручную"
+
+msgid "Jami soat"
+msgstr "Всего часов"
+
+msgid "Yozuvni tuzatish"
+msgstr "Исправление записи"
+
+msgid "Yozuvni qo‘lda qo‘shish"
+msgstr "Добавление записи вручную"
+
+msgid "Har bir tuzatish kim tomonidan va qachon qilingani bilan saqlanadi."
+msgstr "Каждое исправление сохраняется с указанием, кто и когда его сделал."
+
+msgid "Tuzatish sababi (majburiy)"
+msgstr "Причина исправления (обязательно)"
+
+msgid "Ketish vaqti kelish vaqtidan oldin bo‘lishi mumkin emas."
+msgstr "Время ухода не может быть раньше времени прихода."
+
+msgid "Bitta smena 24 soatdan oshmasligi kerak."
+msgstr "Одна смена не может быть длиннее 24 часов."
+
+msgid "Bu xodimda allaqachon ochiq smena bor."
+msgstr "У сотрудника уже есть открытая смена."
+
+msgid "Yozuv saqlandi."
+msgstr "Запись сохранена."
+
+msgid "Kelishingiz qayd etildi."
+msgstr "Ваш приход отмечен."
+
+msgid "Siz allaqachon ishdasiz."
+msgstr "Вы уже на работе."
+
+msgid "Ketishingiz qayd etildi."
+msgstr "Ваш уход отмечен."
+
+msgid "Ochiq smena yo‘q: avval «Keldim» tugmasini bosing."
+msgstr "Нет открытой смены: сначала нажмите «Пришёл»."
+
+msgid "Ish kunlari"
+msgstr "Рабочие дни"
+
+msgid "keldi"
+msgstr "пришёл"
+
+msgid "ketdi"
+msgstr "ушёл"
+
+msgid "tuzatish sababi"
+msgstr "причина исправления"

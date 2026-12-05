@@ -4369,3 +4369,126 @@ msgstr "on the map: from left (0–100)"
 
 msgid "xaritada: yuqoridan (0-100)"
 msgstr "on the map: from top (0–100)"
+
+msgid "Ish vaqti"
+msgstr "Work hours"
+
+msgid "Keldi-ketdi"
+msgstr "Arrival and departure"
+
+msgid "Ish kunini boshlaganingizda «Keldim», tugatganingizda «Ketdim» tugmasini bosing. Joylashuv qayd etilmaydi."
+msgstr "Press «Arrived» when you start and «Left» when you finish. Your location is not recorded."
+
+msgid "Sizning hisobingizga xodim kartasi biriktirilmagan"
+msgstr "No employee card is linked to your account"
+
+msgid "Siz ishdasiz, kelgan vaqt: %(t)s"
+msgstr "You are at work, arrived at %(t)s"
+
+msgid "Siz hozir ishda emassiz"
+msgstr "You are not at work now"
+
+msgid "Bugun jami"
+msgstr "Total today"
+
+msgid "Keldim"
+msgstr "Arrived"
+
+msgid "Ketdim"
+msgstr "Left"
+
+msgid "Oxirgi 14 kun"
+msgstr "Last 14 days"
+
+msgid "Keldi"
+msgstr "Arrived"
+
+msgid "Ketdi"
+msgstr "Left"
+
+msgid "Davomiyligi"
+msgstr "Duration"
+
+msgid "Tuzatilgan"
+msgstr "Corrected"
+
+msgid "Yozuvlar hali yo‘q."
+msgstr "No records yet."
+
+msgid "Kim ishda"
+msgstr "Who is at work"
+
+msgid "Hozir ishda: %(a)s / %(t)s"
+msgstr "At work now: %(a)s of %(t)s"
+
+msgid "Oylik tabel"
+msgstr "Monthly timesheet"
+
+msgid "Ism bo‘yicha qidirish"
+msgstr "Search by name"
+
+msgid "Ketishi qayd etilmagan"
+msgstr "Departure not recorded"
+
+msgid "Ishda emas"
+msgstr "Not at work"
+
+msgid "Bugun keldi"
+msgstr "Arrived today"
+
+msgid "Tuzatish"
+msgstr "Correct"
+
+msgid "Qo‘lda qo‘shish"
+msgstr "Add manually"
+
+msgid "Jami soat"
+msgstr "Total hours"
+
+msgid "Yozuvni tuzatish"
+msgstr "Correct a record"
+
+msgid "Yozuvni qo‘lda qo‘shish"
+msgstr "Add a record manually"
+
+msgid "Har bir tuzatish kim tomonidan va qachon qilingani bilan saqlanadi."
+msgstr "Every correction is stored with who made it and when."
+
+msgid "Tuzatish sababi (majburiy)"
+msgstr "Reason for the correction (required)"
+
+msgid "Ketish vaqti kelish vaqtidan oldin bo‘lishi mumkin emas."
+msgstr "The departure cannot be before the arrival."
+
+msgid "Bitta smena 24 soatdan oshmasligi kerak."
+msgstr "A shift cannot be longer than 24 hours."
+
+msgid "Bu xodimda allaqachon ochiq smena bor."
+msgstr "This employee already has an open shift."
+
+msgid "Yozuv saqlandi."
+msgstr "Record saved."
+
+msgid "Kelishingiz qayd etildi."
+msgstr "Your arrival is recorded."
+
+msgid "Siz allaqachon ishdasiz."
+msgstr "You are already at work."
+
+msgid "Ketishingiz qayd etildi."
+msgstr "Your departure is recorded."
+
+msgid "Ochiq smena yo‘q: avval «Keldim» tugmasini bosing."
+msgstr "No open shift: press «Arrived» first."
+
+msgid "Ish kunlari"
+msgstr "Working days"
+
+msgid "keldi"
+msgstr "arrived"
+
+msgid "ketdi"
+msgstr "left"
+
+msgid "tuzatish sababi"
+msgstr "correction reason"

@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "apps.documents",
     "apps.notifications",
     "apps.appeals",
+    "apps.workhours",
     "apps.reports",
     "apps.portal",
 ]

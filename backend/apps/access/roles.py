@@ -63,17 +63,20 @@ _DOCS_WRITE = ["documents.add_document", "documents.change_document"]
 _DOCS_ALL = ["documents.view_all_documents", "documents.view_confidential_document"]
 _REPORTS = ["reports.view_reports", "reports.export_reports"]
 _REPORTS_PEOPLE = ["reports.view_report_people"]
+_WORK_USE = ["workhours.use_workhours"]
+_WORK_TEAM = ["workhours.view_team"]
+_WORK_FIX = ["workhours.correct_shift"]
 _SITE = ["content.manage_site"]
 _APPEALS = ["appeals.view_appeal", "appeals.answer_appeal"]
 _USER_ADMIN = ["accounts.view_user", "accounts.manage_users", "accounts.assign_roles", "accounts.unlock_accounts"]
 
 ROLE_PERMISSIONS: dict[str, list[str]] = {
     # Contacts/private data are further limited by SCOPE (own / department / all) in apps.organization.access.
-    RoleCode.EMPLOYEE: _CHAT + _MEDIA_VIEW + _DIRECTORY + _SELF_CHANGE + _ORG_VIEW + _TASKS_BASIC + _DOCS_VIEW + _NOTIFY,
-    RoleCode.DEPARTMENT_HEAD: _CHAT + _MEDIA_VIEW + _DIRECTORY + _SELF_CHANGE + _CONTACTS + _ORG_VIEW + _TASKS_BASIC + _TASKS_MANAGE + _DOCS_VIEW + _DOCS_WRITE + _REPORTS + _REPORTS_PEOPLE + _NOTIFY,
-    RoleCode.CONTENT_MANAGER: _SITE + _APPEALS + _MEDIA_CURATE + _CHAT + _CONTENT + _ACH_PUBLISH + _SELF_CHANGE + ["organization.view_institution"] + _TASKS_BASIC + _DOCS_VIEW + _NOTIFY,
-    RoleCode.HR: _CHAT + _MEDIA_VIEW + _DIRECTORY + _SELF_CHANGE + _REVIEW_CHANGE + _CONTACTS + _PRIVATE + _ORG_VIEW + _ORG_WRITE + ["accounts.view_user"] + _TASKS_BASIC + ["tasks.add_task"] + _DOCS_VIEW + _DOCS_WRITE + _DOCS_ALL + _REPORTS + _NOTIFY,
-    RoleCode.ADMIN: _SITE + _APPEALS + _MEDIA_CURATE + _CHAT + _CHAT_AUDIT + _CONTENT + _ACH_PUBLISH + _SELF_CHANGE + _REVIEW_CHANGE + _DIRECTORY + _CONTACTS + _PRIVATE + _ORG_VIEW + _ORG_WRITE + _USER_ADMIN + ["audit.view_auditlog"] + _TASKS_BASIC + _TASKS_MANAGE + _DOCS_VIEW + _DOCS_WRITE + _DOCS_ALL + _REPORTS + _REPORTS_PEOPLE + _NOTIFY,
+    RoleCode.EMPLOYEE: _WORK_USE + _CHAT + _MEDIA_VIEW + _DIRECTORY + _SELF_CHANGE + _ORG_VIEW + _TASKS_BASIC + _DOCS_VIEW + _NOTIFY,
+    RoleCode.DEPARTMENT_HEAD: _WORK_USE + _WORK_TEAM + _CHAT + _MEDIA_VIEW + _DIRECTORY + _SELF_CHANGE + _CONTACTS + _ORG_VIEW + _TASKS_BASIC + _TASKS_MANAGE + _DOCS_VIEW + _DOCS_WRITE + _REPORTS + _REPORTS_PEOPLE + _NOTIFY,
+    RoleCode.CONTENT_MANAGER: _WORK_USE + _SITE + _APPEALS + _MEDIA_CURATE + _CHAT + _CONTENT + _ACH_PUBLISH + _SELF_CHANGE + ["organization.view_institution"] + _TASKS_BASIC + _DOCS_VIEW + _NOTIFY,
+    RoleCode.HR: _WORK_USE + _WORK_TEAM + _WORK_FIX + _CHAT + _MEDIA_VIEW + _DIRECTORY + _SELF_CHANGE + _REVIEW_CHANGE + _CONTACTS + _PRIVATE + _ORG_VIEW + _ORG_WRITE + ["accounts.view_user"] + _TASKS_BASIC + ["tasks.add_task"] + _DOCS_VIEW + _DOCS_WRITE + _DOCS_ALL + _REPORTS + _NOTIFY,
+    RoleCode.ADMIN: _WORK_USE + _WORK_TEAM + _WORK_FIX + _SITE + _APPEALS + _MEDIA_CURATE + _CHAT + _CHAT_AUDIT + _CONTENT + _ACH_PUBLISH + _SELF_CHANGE + _REVIEW_CHANGE + _DIRECTORY + _CONTACTS + _PRIVATE + _ORG_VIEW + _ORG_WRITE + _USER_ADMIN + ["audit.view_auditlog"] + _TASKS_BASIC + _TASKS_MANAGE + _DOCS_VIEW + _DOCS_WRITE + _DOCS_ALL + _REPORTS + _REPORTS_PEOPLE + _NOTIFY,
     RoleCode.NEWS_AUTHOR: _NEWS_AUTHOR + _NOTIFY,
     RoleCode.NEWS_EDITOR: _NEWS_EDITOR + _NOTIFY,
     RoleCode.NEWS_PUBLISHER: _NEWS_PUBLISHER + _NOTIFY,
@@ -82,7 +85,7 @@ ROLE_PERMISSIONS: dict[str, list[str]] = {
     # enforced in apps.organization.access (listing, cards, create/edit/archive, photo). add/change_employee are global Django
     # permissions; the views narrow them to the own institution's cards without an account, hide department/user/private fields,
     # and keep the director out of the import tool and the admin hub. No department structure, no other institutions.
-    RoleCode.SCHOOL_DIRECTOR: _DIRECTORY + _CONTACTS + ["organization.add_employee", "organization.change_employee"] + _ACH_WRITE + _SELF_CHANGE + _CHAT + _MEDIA_VIEW + _TASKS_BASIC + _DOCS_VIEW + _NOTIFY,
+    RoleCode.SCHOOL_DIRECTOR: _WORK_USE + _DIRECTORY + _CONTACTS + ["organization.add_employee", "organization.change_employee"] + _ACH_WRITE + _SELF_CHANGE + _CHAT + _MEDIA_VIEW + _TASKS_BASIC + _DOCS_VIEW + _NOTIFY,
 }
 
 

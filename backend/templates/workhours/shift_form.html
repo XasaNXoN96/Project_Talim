@@ -1,0 +1,12 @@
+{% extends "base_portal.html" %}
+{% load i18n %}
+{% block title %}{% translate "Yozuvni tuzatish" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'workhours:team' %}">{% translate "Kim ishda" %}</a></div><h1>{% if shift %}{% translate "Yozuvni tuzatish" %}{% else %}{% translate "Yozuvni qo‘lda qo‘shish" %}{% endif %}</h1><p>{{ employee.last_name }} {{ employee.first_name }}</p></div></div>
+<form method="post" class="card card-pad" style="display:grid;gap:16px;max-width:560px" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert err" role="alert"><span>{{ form.non_field_errors.0 }}</span></div>{% endif %}
+  {% for field in form %}{% include "includes/field.html" with field=field %}{% endfor %}
+  <p class="xs muted">{% translate "Har bir tuzatish kim tomonidan va qachon qilingani bilan saqlanadi." %}</p>
+  <div class="row"><button class="btn btn-primary" type="submit">{% translate "Saqlash" %}</button><a class="btn btn-secondary" href="{% url 'workhours:team' %}">{% translate "Bekor qilish" %}</a></div>
+</form>
+{% endblock %}

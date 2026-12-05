@@ -1,0 +1,14 @@
+{% extends "base_portal.html" %}
+{% load i18n %}
+{% block title %}{% translate "Kim ishda" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Kim ishda" %}</h1><p>{% blocktranslate with a=at_work t=total %}Hozir ishda: {{ a }} / {{ t }}{% endblocktranslate %}</p></div><a class="btn btn-secondary" href="{% url 'workhours:timesheet' %}">{% translate "Oylik tabel" %}</a></div>
+<form method="get" class="row wrap" style="margin-bottom:16px"><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% translate 'Ism bo‘yicha qidirish' %}" style="max-width:320px"><button class="btn btn-secondary" type="submit">{% translate "Qidirish" %}</button></form>
+<div class="table-wrap"><table class="t stack-m"><thead><tr><th>{% translate "Xodim" %}</th><th>{% translate "Bo‘lim" %}</th><th>{% translate "Holat" %}</th><th>{% translate "Bugun keldi" %}</th><th>{% translate "Bugun jami" %}</th>{% if can_correct %}<th></th>{% endif %}</tr></thead><tbody>
+{% for r in rows %}<tr><td><b>{{ r.e.last_name }} {{ r.e.first_name }}</b></td><td>{% if r.e.institution %}{{ r.e.institution.name }}{% else %}{{ r.e.department.name }}{% endif %}</td>
+<td>{% if r.stale %}<span class="badge b-warn">{% translate "Ketishi qayd etilmagan" %}</span>{% elif r.open %}<span class="badge b-ok">{% translate "Ishda" %}</span>{% else %}<span class="badge plain">{% translate "Ishda emas" %}</span>{% endif %}</td>
+<td>{% if r.first %}{{ r.first|time:"H:i" }}{% else %}—{% endif %}</td><td>{{ r.total }}</td>
+{% if can_correct %}<td class="nw">{% if r.open %}<a class="btn btn-secondary btn-sm" href="{% url 'workhours:shift_edit' r.open.pk %}">{% translate "Tuzatish" %}</a>{% else %}<a class="btn btn-ghost btn-sm" href="{% url 'workhours:shift_new' %}?employee={{ r.e.pk }}">{% translate "Qo‘lda qo‘shish" %}</a>{% endif %}</td>{% endif %}</tr>
+{% empty %}<tr><td colspan="6" class="muted">{% translate "Hech narsa topilmadi" %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
